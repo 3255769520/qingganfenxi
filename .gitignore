@@ -1,0 +1,105 @@
+# ══════════════════════════════════════════════════════════════════
+#  中越跨语言细粒度情感分类系统 — .gitignore
+# ══════════════════════════════════════════════════════════════════
+
+# ── Python 编译缓存 ───────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# ── Python 虚拟环境 ───────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ── 模型权重（体积大，不纳入版本控制）────────────────────────────
+project/model/weights/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# ── HuggingFace 本地模型缓存 ──────────────────────────────────────
+xlm-roberta-base/
+*.local_model/
+huggingface_cache/
+~/.cache/huggingface/
+
+# ── 评估结果（运行后生成，不纳入版本控制）────────────────────────
+project/model/eval_results.json
+
+# ── Jupyter Notebook ──────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ── 测试与覆盖率报告 ──────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+# ── 构建产物 ──────────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# ── IDE 配置 ──────────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── 操作系统文件 ──────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── 日志文件 ──────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── 临时文件 ──────────────────────────────────────────────────────
+*.tmp
+*.temp
+.tmp/
+
+# ── Streamlit 缓存 ────────────────────────────────────────────────
+.streamlit/
+
+# ── 环境变量文件（含敏感信息）────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Kiro IDE 内部文件（不需要上传）───────────────────────────────
+.kiro/
+
+# ══════════════════════════════════════════════════════════════════
+#  以下文件明确纳入版本控制（覆盖上述规则）
+# ══════════════════════════════════════════════════════════════════
+
+# 保留 .vscode 中的推荐扩展配置
+!.vscode/extensions.json
+
+# 保留数据集 CSV（体积可接受，约几 MB）
+!project/data/raw/zh_emotions.csv
+!project/data/raw/vi_emotions.csv
+!project/data/train.csv
+!project/data/val.csv
+!project/data/test.csv
+
+# 保留 model/weights 目录本身（但忽略其中的 .pt 文件）
+!project/model/weights/
+project/model/weights/*.pt
